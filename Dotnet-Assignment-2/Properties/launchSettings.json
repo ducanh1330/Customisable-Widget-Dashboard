@@ -1,0 +1,10 @@
+{
+  "profiles": {
+    "Dotnet-Assignment-2 (Package)": {
+      "commandName": "MsixPackage"
+    },
+    "Dotnet-Assignment-2 (Unpackaged)": {
+      "commandName": "Project"
+    }
+  }
+}

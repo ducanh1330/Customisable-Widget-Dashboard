@@ -1,0 +1,436 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ResourceDictionary
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:Dotnet_Assignment_2.Widgets.Models">
+    
+    <!-- Widget templates go in here as a DataTemplate -->
+    <DataTemplate x:Key="CpuUsageWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}" Width="150" Height="150" CornerRadius="12" BorderBrush="{ThemeResource SystemAccentColor}" BorderThickness="1.2">
+            <Grid>
+                <!-- 5x7 grid -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width = "1*"/>
+                    <ColumnDefinition Width = "1*"/>
+                    <ColumnDefinition Width = "1*"/>
+                    <ColumnDefinition Width = "1*"/>
+                    <ColumnDefinition Width = "1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                    <RowDefinition Height = "1*"/>
+                </Grid.RowDefinitions>
+                
+                <!-- General widget info -->
+                <TextBlock Grid.ColumnSpan="5" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="0" Grid.RowSpan = "2"  FontWeight="Bold">CPU Usage</TextBlock>
+                <FontIcon Glyph="&#xEEA1;" Grid.Column="2" Grid.Row="3" Margin="0,0,0,0"/>
+                <TextBlock Text="{Binding CpuUsageString}" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="6" Grid.RowSpan="3" FontWeight="Bold"/>
+                
+                <!-- Make the usage ring -->
+                <ProgressRing Width="60" Height="60" Value="{Binding Metric}" IsIndeterminate="False" Grid.Column="1" Grid.ColumnSpan="3" Grid.Row="2" Grid.RowSpan="3"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+
+
+<DataTemplate x:Key="RamUsageWidget">
+    <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}" 
+            Width="150" Height="150" 
+            CornerRadius="12" 
+            BorderBrush="{ThemeResource SystemAccentColor}" 
+            BorderThickness="1.2">
+        <Grid>
+            <!-- 5x7 grid -->
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="1*"/>
+            </Grid.RowDefinitions>
+
+            <!-- General widget info -->
+            <TextBlock Grid.ColumnSpan="5" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" 
+                       Grid.Row="0" Grid.RowSpan="2" 
+                       FontWeight="Bold">
+                RAM Usage
+            </TextBlock>
+
+            <!-- RAM icon -->
+            <FontIcon Glyph="&#xEEA0;" 
+                      Grid.Column="2" Grid.Row="3" 
+                      Margin="0,0,0,0"/>
+
+            <!-- Binding to RAM usage string -->
+            <TextBlock Text="{Binding RamUsageString}" 
+                       HorizontalAlignment="Center" 
+                       VerticalAlignment="Center" 
+                       Grid.Column="0" Grid.Row="5" 
+                       Grid.ColumnSpan="6" Grid.RowSpan="3" 
+                       FontWeight="Bold"/>
+
+            <!-- RAM usage ring -->
+            <ProgressRing Width="60" Height="60" 
+                          Value="{Binding Metric}" 
+                          IsIndeterminate="False" 
+                          Grid.Column="1" Grid.ColumnSpan="3" 
+                          Grid.Row="2" Grid.RowSpan="3"/>
+        </Grid>
+    </Border>
+</DataTemplate>
+
+    <!-- Storage usage widget -->
+    <DataTemplate x:Key="StorageUsageWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="150" CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}" BorderThickness="1.2">
+            <Grid>
+                <!-- 5 x 7 grid -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                    <ColumnDefinition/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <TextBlock Grid.ColumnSpan="5" Grid.Row="0" Grid.RowSpan="2"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       FontWeight="Bold">Storage Usage</TextBlock>
+
+                <!-- Hard drive icon -->
+                <FontIcon Glyph="&#xEDA2;"
+                      FontFamily="Segoe Fluent Icons"
+                      Grid.Column="2" Grid.Row="3" Margin="0,0,0,0"/>
+
+                <!-- Usage text  -->
+                <TextBlock Text="{Binding StorageUsageString }"
+                       HorizontalAlignment="Center" VerticalAlignment="Center"
+                       Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="5" Grid.RowSpan="2"
+                       FontWeight="Bold"/>
+
+                <!-- Percentage ring -->
+                <ProgressRing Width="60" Height="60"
+                          IsActive="True"
+                          IsIndeterminate="False"
+                          Value="{Binding Metric}"
+                          Grid.Column="1" Grid.ColumnSpan="3"
+                          Grid.Row="2" Grid.RowSpan="3"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Network usage widget -->
+    <DataTemplate x:Key="NetworkUsageWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}" Width="150" Height="150" CornerRadius="12" BorderBrush="{ThemeResource SystemAccentColor}" BorderThickness="1.2">
+            <Grid>
+                <!-- 5x7 grid -->
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                </Grid.RowDefinitions>
+
+                <!-- General widget info -->
+                <TextBlock Grid.ColumnSpan="5" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Row="0" Grid.RowSpan="2" FontWeight="Bold">Network Usage</TextBlock>
+                <FontIcon Glyph="&#xE839;" Grid.Column="2" Grid.Row="3" Margin="0,0,0,0"/>
+                <TextBlock Text="{Binding NetworkUsageString}" HorizontalAlignment="Center" VerticalAlignment="Center" Grid.Column="0" Grid.Row="5" Grid.ColumnSpan="6" Grid.RowSpan="3" FontWeight="Bold"/>
+             </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- temperature widget -->
+    <DataTemplate x:Key="TemperatureWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="150"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                    <ColumnDefinition Width="1*"/>
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title -->
+                <TextBlock Grid.ColumnSpan="5"
+                       Grid.Row="0" Grid.RowSpan="2"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold">
+                Temperature
+                </TextBlock>
+
+                <!-- Thermometer icon -->
+                <FontIcon Glyph="&#xE9CA;" 
+                      Grid.Column="0" Grid.ColumnSpan="5"
+                      Grid.Row="2" Grid.RowSpan="2"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+
+                <!-- Location text -->
+                <TextBlock Text="Sydney"
+                       Grid.Column="0" Grid.ColumnSpan="5"
+                       Grid.Row="4"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Opacity="0.8"/>
+
+                <!-- Temperature value -->
+                <TextBlock Text="{Binding TemperatureString}"
+                       Grid.Column="0" Grid.ColumnSpan="5"
+                       Grid.Row="5" Grid.RowSpan="2"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="24"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Humidity Widget -->
+    <DataTemplate x:Key="HumidityWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="150"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                       Text="Humidity"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+
+                <FontIcon Grid.Row="1"
+                      Glyph="&#xEB42;"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Row="2"
+                       Text="Sydney"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Opacity="0.8"/>
+
+                <TextBlock Grid.Row="3"
+                       Text="{Binding HumidityString}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="24"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Wind Speed Widget -->
+    <DataTemplate x:Key="WindSpeedWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="150"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                       Text="Wind Speed"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+
+                <FontIcon Grid.Row="1"
+                      Glyph="&#xEC49;"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Row="2"
+                       Text="Sydney"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Opacity="0.8"/>
+
+                <TextBlock Grid.Row="3"
+                       Text="{Binding WindSpeedString}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- Air Pressure Widget -->
+    <DataTemplate x:Key="AirPressureWidget">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="150"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="2*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="1*"/>
+                    <RowDefinition Height="2*"/>
+                </Grid.RowDefinitions>
+
+                <TextBlock Grid.Row="0"
+                       Text="Air Pressure"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"/>
+
+                <FontIcon Grid.Row="1"
+                      Glyph="&#xEA63;"
+                      HorizontalAlignment="Center"
+                      VerticalAlignment="Center"/>
+
+                <TextBlock Grid.Row="2"
+                       Text="Sydney"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontSize="12"
+                       Opacity="0.8"/>
+
+                <TextBlock Grid.Row="3"
+                       Text="{Binding AirPressureString}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"/>
+            </Grid>
+        </Border>
+    </DataTemplate>
+
+    <!-- 2x1 standard text widget -->
+    <DataTemplate x:Key="TextWidget2x1">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="300" Height="100"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <TextBlock Text="{Binding Text}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"
+                       TextWrapping="Wrap"
+                       Margin="10"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- 1x1 standard text widget -->
+    <DataTemplate x:Key="TextWidget1x1">
+        <Border Background="{ThemeResource SystemControlAcrylicWindowBrush}"
+            Width="150" Height="100"
+            CornerRadius="12"
+            BorderBrush="{ThemeResource SystemAccentColor}"
+            BorderThickness="1.2">
+            <TextBlock Text="{Binding Text}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"
+                       TextWrapping="Wrap"
+                       Margin="10"/>
+        </Border>
+    </DataTemplate>
+
+    <!-- 2x1 borderless text widget -->
+    <DataTemplate x:Key="TextWidget2x1Ver2">
+        <Border Background="{ThemeResource LayerOnMicaBaseAltFillColorTertiary}"
+            Width="300" Height="100"
+            CornerRadius="12"
+            BorderThickness="0">
+            <TextBlock Text="{Binding Text}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"
+                       TextWrapping="Wrap"
+                       Margin="10"/>
+        </Border>
+    </DataTemplate>
+
+    <DataTemplate x:Key="TextWidget1x1Ver2">
+        <Border Background="{ThemeResource LayerOnMicaBaseAltFillColorTertiary}"
+            Width="150" Height="100"
+            CornerRadius="12"
+            BorderThickness="0">
+            <TextBlock Text="{Binding Text}"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"
+                       FontWeight="Bold"
+                       FontSize="20"
+                       TextWrapping="Wrap"
+                       Margin="10"/>
+        </Border>
+    </DataTemplate>
+</ResourceDictionary>
+
